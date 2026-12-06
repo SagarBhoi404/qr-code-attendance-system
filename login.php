@@ -65,7 +65,7 @@ if (isset($_GET['type']) && $_GET['type'] == "admin") {
 } else if (isset($_GET['type']) && $_GET['type'] == "student") {
     $enroll = mysqli_escape_string($conn, $_POST['enroll']);
     $password = mysqli_escape_string($conn, $_POST['password']);
-    $sql = "SELECT * FROM students WHERE enrollment_no=$enroll AND password='$password'";
+    $sql = "SELECT * FROM students WHERE enrollment_no='$enroll' AND password='$password'";
     $result = mysqli_query($conn, $sql);
     $row = mysqli_fetch_array($result);
 
